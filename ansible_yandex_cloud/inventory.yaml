@@ -1,0 +1,14 @@
+linux: # Группа хостов
+  children: # Подгруппа хостов
+    yandex: # Имя подгруппы
+      hosts: # Хосты
+        vm-1: # Название хоста
+          ansible_host: 51.250.77.166 # IP-адрес машины
+        vm-2:
+          ansible_host: 89.169.150.62
+        vm-3:
+          ansible_host: 62.84.114.11
+  vars: # Общие переменные на уровне группы linux
+    ansible_user: "ubuntu" # Логин пользователя
+    ansible_ssh_private_key_file: "~/.ssh/cloud" # Путь до закрытого ключа
+    connection_protocol: ssh # Протокол подключения

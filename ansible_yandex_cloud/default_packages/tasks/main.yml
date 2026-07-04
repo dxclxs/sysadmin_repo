@@ -1,0 +1,12 @@
+---
+- name: Установка пакетов # Имя задачи
+  become: yes # Выполнение с правами суперпользователя
+  apt: # Используемый модуль
+    name: "{{ item }}" # Вывод элемента текущей итерации
+    state: present # Параметр действия установки
+  loop: "{{ install_packages }}" # Цикл перебора значений списка
+
+- name: Смена имени хоста
+  become: yes
+  shell: "echo {{ inventory_hostname }} > /etc/hostname" # Модуль для выполнения команд
+  when: inventory_hostname != ansible_hostname # Условие, при котором задача выполнится, если имя хоста из Gather Facts отличается от имени в inventory.yaml

@@ -1,0 +1,13 @@
+upstream backend { # Группа отдающих серверов
+    server {{ hostvars['vm-2']['ansible_host'] }}:80; # Здесь используется MagicVar
+    server {{ hostvars['vm-3']['ansible_host'] }}:80; # для указания IP-адреса машин
+}
+
+server { # Конфигурация прокси-сервера
+    listen 3000;
+    server_name _;
+
+    location / {
+        proxy_pass http://backend;
+    }
+}

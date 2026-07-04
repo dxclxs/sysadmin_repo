@@ -1,0 +1,8 @@
+---
+- name: Nginx Reloader # Имя обработчика
+  become: yes # Повышение привилегий
+  service: # Модуль для управления сервисами systemd
+    name: nginx # Имя сервиса
+    state: restarted # Действие с сервисом
+    enabled: yes # Добавление в автозагрузку
+  listen: "Nginx Reloader" # Ожидание уведомления с таким содержимым

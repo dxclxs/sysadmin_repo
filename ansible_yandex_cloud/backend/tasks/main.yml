@@ -1,0 +1,13 @@
+---
+- name: Установка nginx
+  become: yes
+  apt:
+    name: "nginx"
+    state: present
+
+- name: Подмена веб-страницы
+  become: yes
+  template:
+    src: index.j2
+    dest: /var/www/html/index.nginx-debian.html
+  notify: "Nginx Reloader"

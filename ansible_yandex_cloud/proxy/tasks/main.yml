@@ -1,0 +1,13 @@
+---
+- name: Установка nginx # Задача установки Nginx
+  become: yes
+  apt:
+    name: "nginx"
+    state: present
+
+- name: Подмена конфигурации # Задача, которая меняет конфиг Nginx по умолчанию на другой
+  become: yes
+  template: # Модуль копирования шаблона
+    src: nginx.conf.j2 # Копируемый шаблон, в который будут подставлены переменные
+    dest: /etc/nginx/sites-available/default # Путь до файла конфигурации сайта Nginx
+  notify: "Nginx Reloader" # Уведомление для обработчика

@@ -1,0 +1,21 @@
+---
+- name: Установка стандартных пакетов # Название сценария
+  hosts: yandex # Хосты для применения
+  roles: # Список ролей
+    - role: default_packages # Название роли
+  tags: # Теги для вызова роли
+    - packages # Имя тега
+
+- name: Настройка проксирующего Nginx
+  hosts: vm-1
+  roles:
+    - role: proxy
+  tags:
+    - proxy
+
+- name: Настройка отдающего Nginx
+  hosts: vm-2,vm-3
+  roles:
+    - role: backend
+  tags:
+    - backend
